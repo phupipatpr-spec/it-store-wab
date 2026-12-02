@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PHUPIPAT IT Store | คลังอุปกรณ์ไอที</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "IBM Plex Sans Thai", Tahoma, sans-serif;
+      line-height: 1.55;
+      color: #182c43;
+      background: #f4f4ef;
+      --navy: #142b46;
+      --amber: #ffd070;
+      --line: #d0d7d9;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; }
+    header { background: #fff; border-bottom: 1px solid var(--line); }
+    .masthead, main { width: min(1100px, 92%); margin: 0 auto; }
+    .masthead, .brand, .bar, .actions { display: flex; align-items: center; gap: 12px; }
+    .masthead { min-height: 70px; justify-content: space-between; }
+    .brand { color: var(--navy); font: 800 1.05rem/1.2 "Barlow", Arial, sans-serif; letter-spacing: .04em; }
+    .brand-mark { background: var(--navy); color: var(--amber); padding: 9px; border-radius: 7px; letter-spacing: -.08em; }
+    .masthead small { color: #465c6a; }
+    main { padding: clamp(26px, 6vh, 72px) 0 50px; }
+    h1,h2,h3,p { margin: 0; }
+    h1,h2 { line-height: 1.35; }
+    #login { display: grid; grid-template-columns: 1.12fr 1fr; max-width: 940px; margin: 4vh auto; overflow: hidden; border: 1px solid #c6d0d6; border-radius: 18px; box-shadow: 0 18px 42px #142b460c; background: #fff; }
+    .identity { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: clamp(24px, 4vw, 50px); color: #fff; background-color: var(--navy); background-image: radial-gradient(#ffffff25 1px, transparent 1px); background-size: 18px 18px; }
+    .identity strong { display: block; line-height: .98; font: 800 clamp(2.5rem, 4.9vw, 4rem)/1 "Barlow", Arial, sans-serif; letter-spacing: -.05em; }
+    .identity strong span { color: var(--amber); }
+    .identity p { margin-top: 14px; color: #dbe6ef; }
+    .chip { position: relative; align-self: flex-end; display: grid; place-items: center; width: 88px; height: 88px; margin: 10px 8px; border: 2px solid #e2ba72; border-radius: 9px; box-shadow: inset 0 0 0 6px var(--navy), inset 0 0 0 7px #a9b5bc; color: var(--amber); font: bold 1.1rem monospace; letter-spacing: .12em; transform: rotate(-9deg); }
+    .chip::before, .chip::after { content: ""; position: absolute; pointer-events: none; }
+    .chip::before { inset: 8px -10px; background: repeating-linear-gradient(0deg, #c4ced3 0 3px, transparent 3px 10px) left / 7px 100% no-repeat, repeating-linear-gradient(0deg, #c4ced3 0 3px, transparent 3px 10px) right / 7px 100% no-repeat; }
+    .chip::after { inset: -10px 8px; background: repeating-linear-gradient(90deg, #c4ced3 0 3px, transparent 3px 10px) top / 100% 7px no-repeat, repeating-linear-gradient(90deg, #c4ced3 0 3px, transparent 3px 10px) bottom / 100% 7px no-repeat; }
+    .login-panel { padding: clamp(26px, 4.4vw, 54px); }
+    .login-panel h1 { font-size: clamp(1.55rem, 3vw, 2rem); margin-bottom: 24px; }
+    label { display: block; margin: 14px 0; font-weight: 600; }
+    input, textarea, button { font: inherit; }
+    input, textarea { width: 100%; display: block; margin-top: 5px; padding: 10px 12px; border: 1px solid #92a2b0; border-radius: 7px; background: #fcfcfa; color: var(--navy); }
+    textarea { resize: vertical; }
+    button { cursor: pointer; min-height: 42px; padding: 8px 16px; border: 1px solid #a3b0ba; border-radius: 7px; background: white; color: var(--navy); font-weight: 600; }
+    button:hover { background: #f0f3f5; }
+    button[type=submit] { background: var(--amber); border-color: #c89a4b; }
+    button[type=submit]:hover { background: #ffc454; }
+    #loginForm button { width: 100%; margin-top: 8px; }
+    button:disabled { opacity: .55; cursor: default; }
+    :focus-visible { outline: 3px solid #306aaa; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .bar { background: var(--navy); color: white; padding: 20px 26px; border-radius: 13px; border-left: 6px solid var(--amber); margin-bottom: 18px; justify-content: space-between; }
+    .bar, .actions { flex-wrap: wrap; }
+    #account { overflow-wrap: anywhere; }
+    .grid { display: grid; grid-template-columns: minmax(250px, .85fr) minmax(0, 1.4fr); gap: 18px; align-items: start; }
+    .grid section, .grid article { padding: clamp(18px, 3vw, 30px); background: white; border: 1px solid var(--line); border-radius: 13px; }
+    h2 { font-size: 1.25rem; margin-bottom: 16px; }
+    .item { border-top: 1px solid var(--line); padding: 14px 0; overflow-wrap: anywhere; }
+    .item p, .item small { color: #42566a; }
+    .item small { display: block; margin: 4px 0 8px; }
+    #notice:not(:empty) { margin: 0 auto 16px; max-width: 940px; border-left: 4px solid #b78526; padding: 10px 14px; background: #fff4d9; overflow-wrap: anywhere; }
+    @media (max-width: 700px) {
+      #login, .grid { grid-template-columns: 1fr; }
+      #login { margin: 0 auto; }
+      .identity { flex-direction: row; align-items: center; gap: 12px; }
+      .identity strong { font-size: 2.3rem; }
+      .chip { align-self: center; width: 55px; height: 55px; flex-shrink: 0; font-size: .8rem; }
+      .bar { padding: 18px; }
+    }
+    @media (max-width: 420px) { .masthead small { display: none; } .chip { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">PH</span>PHUPIPAT IT Store</div>
+      <small>คลังอุปกรณ์ไอที</small>
+    </div>
+  </header>
+  <main>
+    <p id="notice" role="status">กำลังโหลดระบบ…</p>
+    <section id="login" hidden>
+      <div class="identity">
+        <div><strong lang="en">PHUPIPAT<br><span>IT STORE</span></strong>
+          <p>คลังอุปกรณ์ไอทีของภูพิภัตร</p>
+        </div>
+        <div class="chip" aria-hidden="true">PHU</div>
+      </div>
+      <div class="login-panel">
+      <h1>เข้าสู่ระบบคลังสินค้า</h1>
+      <form id="loginForm">
+        <label>อีเมล<input id="email" type="email" autocomplete="username" required></label>
+        <label>รหัสผ่าน<input id="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">เข้าสู่ระบบ</button>
+      </form>
+      </div>
+    </section>
+    <div id="inventory" hidden>
+      <div class="bar"><h1>คลังสินค้าของภูพิภัตร</h1><div class="actions"><span id="account"></span><button id="logout">ออกจากระบบ</button></div></div>
+      <div class="grid">
+        <section><h2 id="formTitle">เพิ่มสินค้า</h2>
+          <form id="productForm">
+            <label>ชื่อสินค้า<input id="productName" required maxlength="160" placeholder="เช่น ESP32 DevKit"></label>
+            <label>หมวดหมู่<input id="category" required maxlength="100" placeholder="เช่น บอร์ดไมโครคอนโทรลเลอร์"></label>
+            <label>ราคา (บาท)<input id="price" type="number" min="0" step="0.01" required></label>
+            <label>คุณสมบัติสินค้า (JSON ถ้ามี)<textarea id="specs" rows="3" placeholder='{"หน่วยความจำ": "4 MB"}'></textarea></label>
+            <div class="actions"><button type="submit" id="save">บันทึกสินค้า</button><button type="button" id="cancel" hidden>ยกเลิกการแก้ไข</button></div>
+          </form>
+        </section>
+        <article><h2>รายการสินค้า</h2><div id="list"></div></article>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    // การตั้งค่า Web App ของโปรเจกต์ IT Store
+    const firebaseConfig = {
+      apiKey: "AIzaSyAWuf8fXXjcYInm4CL_wSLMQLYSVW7QAmg",
+      authDomain: "it-store-lab-40ce7.firebaseapp.com",
+      projectId: "it-store-lab-40ce7",
+      storageBucket: "it-store-lab-40ce7.firebasestorage.app",
+      messagingSenderId: "1094856577343",
+      appId: "1:1094856577343:web:98f595898770ec6809c38a"
+    };
+
+    const el = id => document.getElementById(id);
+    const notice = message => { el("notice").textContent = message; };
+    if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.appId) {
+      notice("ก่อนเริ่ม ให้เปิด index.html ใน VS Code แล้ววาง firebaseConfig ของ Web App จาก Firebase Project settings จากนั้นบันทึกและโหลดหน้าใหม่");
+    } else {
+      start().catch(error => notice("เปิดระบบไม่สำเร็จ กรุณาตรวจการเชื่อมต่อและ firebaseConfig (" + (error.code || error.message) + ")"));
+    }
+
+    async function start() {
+      const base = "https://www.gstatic.com/firebasejs/11.0.2/";
+      const [{ initializeApp }, authAPI, dbAPI] = await Promise.all([
+        import(base + "firebase-app.js"), import(base + "firebase-auth.js"), import(base + "firebase-firestore.js")
+      ]);
+      const { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } = authAPI;
+      const { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy } = dbAPI;
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const products = collection(getFirestore(app), "products");
+      let unsubscribe = null;
+      let editingId = null;
+      let session = 0;
+
+      function resetForm() {
+        editingId = null;
+        el("productForm").reset();
+        el("formTitle").textContent = "เพิ่มสินค้า";
+        el("cancel").hidden = true;
+      }
+
+      function stopListening() {
+        if (unsubscribe) unsubscribe();
+        unsubscribe = null;
+      }
+
+      function showSession(user) {
+        const currentSession = ++session;
+        stopListening();
+        resetForm();
+        el("save").disabled = false;
+        el("list").replaceChildren();
+        el("account").textContent = user?.email || "";
+        el("loginForm").reset();
+        el("inventory").hidden = !user;
+        el("login").hidden = !!user;
+        notice("");
+        if (!user) return;
+        el("list").textContent = "กำลังอ่านรายการสินค้า…";
+        unsubscribe = onSnapshot(query(products, orderBy("created_at", "desc")), snapshot => {
+          if (session !== currentSession) return;
+          el("list").replaceChildren(...snapshot.docs.map(renderProduct));
+          if (snapshot.empty) el("list").textContent = "ยังไม่มีสินค้า";
+        }, error => {
+          if (session === currentSession) el("list").textContent = "อ่านรายการไม่ได้ กรุณาตรวจ Firestore Rules (" + error.code + ")";
+        });
+      }
+
+      function renderProduct(snapshot) {
+        const item = snapshot.data();
+        const row = document.createElement("div");
+        row.className = "item";
+        const name = document.createElement("h3");
+        name.textContent = item.name;
+        const details = document.createElement("p");
+        details.textContent = item.category + " · " + Number(item.price).toLocaleString("th-TH", {style:"currency", currency:"THB"});
+        const specs = document.createElement("small");
+        specs.textContent = Object.keys(item.specs || {}).length ? JSON.stringify(item.specs) : "";
+        const actions = document.createElement("div");
+        actions.className = "actions";
+        const edit = document.createElement("button");
+        edit.textContent = "แก้ไข";
+        edit.onclick = () => {
+          editingId = snapshot.id;
+          el("formTitle").textContent = "แก้ไขสินค้า";
+          el("productName").value = item.name;
+          el("category").value = item.category;
+          el("price").value = item.price;
+          el("specs").value = JSON.stringify(item.specs || {}, null, 2);
+          el("cancel").hidden = false;
+          el("productName").focus();
+        };
+        const remove = document.createElement("button");
+        remove.textContent = "ลบ";
+        remove.onclick = async () => {
+          if (!auth.currentUser || !confirm("ลบสินค้า " + item.name + " หรือไม่?")) return;
+          const currentSession = session;
+          remove.disabled = true;
+          try {
+            await deleteDoc(doc(products, snapshot.id));
+            if (session !== currentSession) return;
+            if (editingId === snapshot.id) resetForm();
+            notice("ลบสินค้าแล้ว");
+          } catch (error) {
+            if (session === currentSession) notice("ลบไม่สำเร็จ (" + error.code + ")");
+          } finally { remove.disabled = false; }
+        };
+        actions.append(edit, remove);
+        row.append(name, details, specs, actions);
+        return row;
+      }
+
+      el("loginForm").onsubmit = async event => {
+        event.preventDefault();
+        const button = el("loginForm").querySelector("button");
+        button.disabled = true;
+        try {
+          await signInWithEmailAndPassword(auth, el("email").value.trim(), el("password").value);
+        } catch (error) {
+          notice("เข้าสู่ระบบไม่สำเร็จ ตรวจอีเมลและรหัสผ่าน (" + error.code + ")");
+        } finally { button.disabled = false; }
+      };
+
+      el("logout").onclick = async () => {
+        el("logout").disabled = true;
+        showSession(null);
+        el("login").hidden = true;
+        try { await signOut(auth); }
+        catch (error) {
+          showSession(auth.currentUser);
+          notice("ออกจากระบบไม่สำเร็จ (" + error.code + ")");
+        } finally { el("logout").disabled = false; }
+      };
+
+      el("productForm").onsubmit = async event => {
+        event.preventDefault();
+        if (!auth.currentUser || el("save").disabled) return;
+        const name = el("productName").value.trim();
+        const category = el("category").value.trim();
+        if (!name || !category) return notice("กรุณากรอกชื่อสินค้าและหมวดหมู่");
+        let specs;
+        try { specs = JSON.parse(el("specs").value.trim() || "{}"); }
+        catch { return notice('กรุณากรอก JSON เช่น {"สี":"ดำ"}'); }
+        if (!specs || Array.isArray(specs) || typeof specs !== "object") return notice("คุณสมบัติสินค้าต้องเป็น JSON รูปแบบ { }");
+        const data = {name, category, price: el("price").valueAsNumber, specs};
+        const now = new Date().toISOString();
+        const currentSession = session;
+        el("save").disabled = true;
+        try {
+          if (editingId) await updateDoc(doc(products, editingId), {...data, updated_at: now});
+          else await addDoc(products, {...data, created_at: now});
+          if (session === currentSession) { resetForm(); notice("บันทึกสินค้าแล้ว"); }
+        } catch (error) {
+          if (session === currentSession) notice("บันทึกไม่สำเร็จ (" + error.code + ")");
+        } finally { if (session === currentSession) el("save").disabled = false; }
+      };
+
+      el("cancel").onclick = resetForm;
+      onAuthStateChanged(auth, showSession);
+    }
+  </script>
+</body>
+</html>
